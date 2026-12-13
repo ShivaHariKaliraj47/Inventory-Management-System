@@ -183,11 +183,11 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
 
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1100, padding: 16 }}>
-      <div style={{ background: "#fff", borderRadius: 14, width: "100%", maxWidth: 540, maxHeight: "92vh", overflowY: "auto", boxShadow: "0 25px 60px rgba(0,0,0,0.25)" }}>
+      <div style={{ background: "var(--card)", borderRadius: 14, width: "100%", maxWidth: 540, maxHeight: "92vh", overflowY: "auto", boxShadow: "0 25px 60px rgba(0,0,0,0.25)" }}>
         {/* Header */}
-        <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "#f8fafc", borderTopLeftRadius: 14, borderTopRightRadius: 14 }}>
+        <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--surface-subtle)", borderTopLeftRadius: 14, borderTopRightRadius: 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: "50%", background: "#fee2e2", display: "flex", alignItems: "center", justifyContent: "center", color: "#b91c1c" }}>
+            <div style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--danger-subtle)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--danger)" }}>
               <Mail size={17} />
             </div>
             <div>
@@ -203,32 +203,32 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
         {/* Content */}
         <div style={{ padding: "18px 22px", display: "flex", flexDirection: "column", gap: 14 }}>
           {/* Product & Stock Summary Box */}
-          <div style={{ background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 10, padding: "12px 16px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <div style={{ background: "var(--danger-subtle)", border: "1px solid var(--danger-border)", borderRadius: 10, padding: "12px 16px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             <div>
-              <div style={{ fontSize: "0.72rem", color: "#991b1b", fontWeight: 600, textTransform: "uppercase" }}>Product</div>
-              <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "#1c1917" }}>{product.name}</div>
-              <div style={{ fontSize: "0.75rem", color: "#78716c", fontFamily: "JetBrains Mono" }}>ID: {product.id}</div>
+              <div style={{ fontSize: "0.72rem", color: "var(--danger)", fontWeight: 600, textTransform: "uppercase" }}>Product</div>
+              <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "var(--foreground)" }}>{product.name}</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--muted-foreground)", fontFamily: "JetBrains Mono" }}>ID: {product.id}</div>
             </div>
             <div>
-              <div style={{ fontSize: "0.72rem", color: "#991b1b", fontWeight: 600, textTransform: "uppercase" }}>Stock Status</div>
-              <div style={{ fontSize: "0.92rem", fontWeight: 700, color: product.quantity === 0 ? "#b91c1c" : "#b45309" }}>
+              <div style={{ fontSize: "0.72rem", color: "var(--danger)", fontWeight: 600, textTransform: "uppercase" }}>Stock Status</div>
+              <div style={{ fontSize: "0.92rem", fontWeight: 700, color: product.quantity === 0 ? "var(--danger)" : "var(--warning)" }}>
                 {product.quantity} units left
               </div>
-              <div style={{ fontSize: "0.75rem", color: "#78716c" }}>Min Level: {product.reorderLevel} units</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}>Min Level: {product.reorderLevel} units</div>
             </div>
           </div>
 
           {/* Form details */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <div>
-              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>
+              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>
                 Supplier Name
               </label>
               <input value={supplier?.name || "Unknown Supplier"} readOnly style={readOnlyInput} />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>
+              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>
                 Supplier Email *
               </label>
               <input
@@ -241,7 +241,7 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>
+              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>
                 Supplier Phone (WhatsApp)
               </label>
               <input
@@ -253,7 +253,7 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>
+              <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>
                 Reorder Qty to Request
               </label>
               <input
@@ -267,7 +267,7 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
           </div>
 
           <div>
-            <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>
+            <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>
               Optional Note / Instructions
             </label>
             <input
@@ -279,13 +279,13 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
           </div>
 
           {/* Resend API Key Config (Optional) */}
-          <div style={{ background: "#f8fafc", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 12px" }}>
+          <div style={{ background: "var(--surface-subtle)", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 12px" }}>
             <div
               onClick={() => setShowKeyInput(v => !v)}
               style={{ display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer", userSelect: "none" }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.76rem", fontWeight: 600, color: "#475569" }}>
-                <KeyRound size={13} color="#0d9488" />
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.76rem", fontWeight: 600, color: "var(--muted-foreground)" }}>
+                <KeyRound size={13} color="var(--primary)" />
                 <span>Resend API Key {resendKey ? "(Saved ✓)" : "(Click to configure direct inbox send)"}</span>
               </div>
               <span style={{ color: "var(--muted-foreground)" }}>
@@ -303,7 +303,7 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
                     localStorage.setItem("resend_api_key", e.target.value.trim());
                   }}
                   placeholder="Paste key starting with re_..."
-                  style={{ ...inputStyle, fontFamily: "JetBrains Mono", fontSize: "0.78rem", background: "#fff" }}
+                  style={{ ...inputStyle, fontFamily: "JetBrains Mono", fontSize: "0.78rem", background: "var(--card)" }}
                 />
                 <p style={{ margin: "4px 0 0", fontSize: "0.68rem", color: "var(--muted-foreground)" }}>
                   Key is saved in your browser for direct email delivery.
@@ -318,14 +318,14 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
               Message Preview:
             </label>
             <pre style={{
-              background: "#f8fafc",
+              background: "var(--surface-subtle)",
               border: "1px solid var(--border)",
               borderRadius: 8,
               padding: "10px 12px",
               fontSize: "0.75rem",
               lineHeight: 1.45,
               whiteSpace: "pre-wrap",
-              color: "#334155",
+              color: "var(--foreground)",
               margin: 0,
               fontFamily: "Inter, sans-serif",
             }}>
@@ -342,9 +342,9 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: statusMessage.type === "success" ? "#dcfce7" : statusMessage.type === "error" ? "#fee2e2" : "#e0f2fe",
-              color: statusMessage.type === "success" ? "#15803d" : statusMessage.type === "error" ? "#b91c1c" : "#0369a1",
-              border: `1px solid ${statusMessage.type === "success" ? "#86efac" : statusMessage.type === "error" ? "#fca5a5" : "#bae6fd"}`,
+              background: statusMessage.type === "success" ? "var(--success-subtle)" : statusMessage.type === "error" ? "var(--danger-subtle)" : "var(--info-subtle)",
+              color: statusMessage.type === "success" ? "var(--success)" : statusMessage.type === "error" ? "var(--danger)" : "var(--info)",
+              border: `1px solid ${statusMessage.type === "success" ? "var(--success-border)" : statusMessage.type === "error" ? "var(--danger-border)" : "var(--info-border)"}`,
             }}>
               {statusMessage.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
               <span>{statusMessage.text}</span>
@@ -356,7 +356,7 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
             <button
               type="button"
               onClick={onClose}
-              style={{ padding: "8px 14px", border: "1px solid var(--border)", borderRadius: 8, background: "#f8fafc", cursor: "pointer", fontSize: "0.82rem", fontWeight: 500 }}
+              style={{ padding: "8px 14px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--surface-subtle)", color: "var(--foreground)", cursor: "pointer", fontSize: "0.82rem", fontWeight: 500 }}
             >
               Cancel
             </button>
@@ -369,10 +369,10 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
                 title="Send notification via WhatsApp"
                 style={{
                   padding: "8px 16px",
-                  border: "1px solid #86efac",
+                  border: "1px solid var(--success-border)",
                   borderRadius: 8,
-                  background: "#f0fdf4",
-                  color: "#16a34a",
+                  background: "var(--success-subtle)",
+                  color: "var(--success)",
                   cursor: "pointer",
                   fontSize: "0.84rem",
                   fontWeight: 600,
@@ -393,10 +393,10 @@ export default function NotifySupplierModal({ product, supplier, onClose, onSent
                 title="Send email to supplier"
                 style={{
                   padding: "8px 16px",
-                  border: "1px solid #bae6fd",
+                  border: "1px solid var(--info-border)",
                   borderRadius: 8,
-                  background: "#f0f9ff",
-                  color: "#0284c7",
+                  background: "var(--info-subtle)",
+                  color: "var(--info)",
                   cursor: sending ? "wait" : "pointer",
                   fontSize: "0.84rem",
                   fontWeight: 600,
@@ -448,13 +448,14 @@ const inputStyle = {
   borderRadius: 8,
   fontSize: "0.84rem",
   outline: "none",
-  background: "#fff",
+  background: "var(--card)",
+  color: "var(--foreground)",
   boxSizing: "border-box",
 };
 
 const readOnlyInput = {
   ...inputStyle,
-  background: "#f1f5f9",
-  color: "#475569",
+  background: "var(--surface-subtle)",
+  color: "var(--muted-foreground)",
   cursor: "not-allowed",
 };

@@ -9,6 +9,8 @@ import {
   Upload,
   FileSpreadsheet,
   ShieldCheck,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { supabase } from "../Authentication/supabase";
 import {
@@ -18,6 +20,12 @@ import {
   initialPurchases,
   initialSales,
 } from "../data";
+import {
+  getEffectiveTheme,
+  getStoredColorScheme,
+  toggleDarkModePreference,
+  applyColorSchemeMeta,
+} from "../utils/theme";
 
 const emailRegex = /^[A-Za-z][A-Za-z0-9._-]*@gmail\.com$/;
 
@@ -42,7 +50,37 @@ export default function Settings({
   const [dataSyncMsg, setDataSyncMsg] = useState("");
   const [backupMsg, setBackupMsg] = useState("");
   const [backupError, setBackupError] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(() => getEffectiveTheme() === "dark");
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    const syncThemeState = () => {
+      setIsDarkMode(getEffectiveTheme() === "dark");
+    };
+
+    const handleStorage = e => {
+      if (e.key === "color-scheme" || e.key === null) {
+        const stored = getStoredColorScheme();
+        applyColorSchemeMeta(stored ?? "light dark");
+        syncThemeState();
+      }
+    };
+
+    const mediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const handleMediaChange = () => syncThemeState();
+
+    window.addEventListener("storage", handleStorage);
+    mediaQuery?.addEventListener?.("change", handleMediaChange);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      mediaQuery?.removeEventListener?.("change", handleMediaChange);
+    };
+  }, []);
+
+  const handleToggleDarkMode = () => {
+    const nextIsDark = toggleDarkModePreference();
+    setIsDarkMode(nextIsDark);
+  };
 
   useEffect(() => {
     setFullName(currentUser?.fullName || "");
@@ -181,7 +219,41 @@ export default function Settings({
     <div style={{ maxWidth: 640, display: "flex", flexDirection: "column", gap: 24 }}>
       <div>
         <h2 style={{ fontSize: "1.45rem", fontWeight: 700 }}>Settings</h2>
-        <p style={{ margin: "4px 0 0", color: "var(--muted-foreground)", fontSize: "0.855rem" }}>Manage your account profile and data preferences</p>
+        <p style={{ margin: "4px 0 0", color: "var(--muted-foreground)", fontSize: "0.855rem" }}>Manage your account profile, appearance, and data preferences</p>
+      </div>
+
+      {/* Appearance / Dark Mode */}
+      <div className="card-shadow" style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", overflow: "hidden" }}>
+        <div style={{ borderBottom: "1px solid var(--border)", padding: "18px 22px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            {isDarkMode ? <Moon size={18} color="var(--primary)" /> : <Sun size={18} color="var(--primary)" />}
+            <h3 style={{ fontSize: "1rem", fontWeight: 700 }}>Appearance</h3>
+          </div>
+          <p style={{ color: "var(--muted-foreground)", fontSize: "0.78rem", margin: "4px 0 0" }}>
+            Customize how Inventory Management System looks on your screen.
+          </p>
+        </div>
+
+        <div style={{ padding: "18px 22px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+          <label htmlFor="dark-mode-toggle" style={{ cursor: "pointer", flex: 1 }}>
+            <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--foreground)" }}>Dark Mode</div>
+          </label>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--foreground)", minWidth: 24, textAlign: "right" }}>
+              {isDarkMode ? "On" : "Off"}
+            </span>
+            <input
+              id="dark-mode-toggle"
+              type="checkbox"
+              role="switch"
+              aria-label="Dark Mode"
+              checked={isDarkMode}
+              onChange={handleToggleDarkMode}
+              className="ims-switch"
+            />
+          </div>
+        </div>
       </div>
 
       <div className="card-shadow" style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius)", overflow: "hidden" }}>
@@ -242,7 +314,7 @@ export default function Settings({
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              background: "#ffffff",
+              background: "var(--card)",
               color: "var(--foreground)",
               border: "1px solid var(--border)",
               borderRadius: "var(--radius)",
@@ -304,7 +376,7 @@ export default function Settings({
                 onClick={() => handleExportCSV("products")}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
-                  background: "#fff", color: "var(--foreground)",
+                  background: "var(--card)", color: "var(--foreground)",
                   border: "1px solid var(--border)", borderRadius: "var(--radius)",
                   padding: "9px 15px", fontWeight: 600, fontSize: "0.82rem", cursor: "pointer",
                 }}
@@ -317,7 +389,7 @@ export default function Settings({
                 onClick={() => handleExportCSV("sales")}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
-                  background: "#fff", color: "var(--foreground)",
+                  background: "var(--card)", color: "var(--foreground)",
                   border: "1px solid var(--border)", borderRadius: "var(--radius)",
                   padding: "9px 15px", fontWeight: 600, fontSize: "0.82rem", cursor: "pointer",
                 }}
@@ -346,7 +418,7 @@ export default function Settings({
               onClick={() => fileInputRef.current?.click()}
               style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
-                background: "#fff", color: "var(--foreground)",
+                background: "var(--card)", color: "var(--foreground)",
                 border: "1px solid var(--border)", borderRadius: "var(--radius)",
                 padding: "9px 15px", fontWeight: 600, fontSize: "0.82rem", cursor: "pointer",
               }}

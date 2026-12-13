@@ -3,10 +3,10 @@ import { getExpiryStatus } from "../data";
 import { AlertTriangle, CheckCircle2, Tag, X } from "lucide-react";
 
 const TABS = [
-  { key: "expired", label: "Expired",         color: "#b91c1c", bg: "#fee2e2", border: "#fca5a5" },
-  { key: "today",   label: "Expiring Today",   color: "#c2410c", bg: "#ffedd5", border: "#fdba74" },
-  { key: "near",    label: "Within 7 Days",    color: "#a16207", bg: "#fef9c3", border: "#fde047" },
-  { key: "soon",    label: "Within 30 Days",   color: "#0f766e", bg: "#ccfbf1", border: "#5eead4" },
+  { key: "expired", label: "Expired",         color: "var(--danger)",  bg: "var(--danger-subtle)",  border: "var(--danger-border)" },
+  { key: "today",   label: "Expiring Today",  color: "var(--warning)", bg: "var(--warning-subtle)", border: "var(--warning-border)" },
+  { key: "near",    label: "Within 7 Days",   color: "var(--warning)", bg: "var(--warning-subtle)", border: "var(--warning-border)" },
+  { key: "soon",    label: "Within 30 Days",  color: "var(--primary)", bg: "var(--primary-subtle)", border: "var(--primary-border)" },
 ];
 
 export default function ExpiryManagement({ products, setProducts, categories }) {
@@ -54,7 +54,7 @@ export default function ExpiryManagement({ products, setProducts, categories }) 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
         {TABS.map(t => (
           <div key={t.key} onClick={() => setActiveTab(t.key)}
-            style={{ background: activeTab === t.key ? t.bg : "#fff", border: `1.5px solid ${activeTab === t.key ? t.border : "var(--border)"}`, borderRadius: 11, padding: "14px 16px", cursor: "pointer", transition: "all 0.15s" }}>
+            style={{ background: activeTab === t.key ? t.bg : "var(--card)", border: `1.5px solid ${activeTab === t.key ? t.border : "var(--border)"}`, borderRadius: 11, padding: "14px 16px", cursor: "pointer", transition: "all 0.15s" }}>
             <div style={{ fontSize: "1.8rem", fontWeight: 700, color: t.color }}>{counts[t.key]}</div>
             <div style={{ fontSize: "0.75rem", fontWeight: 600, color: t.color, marginTop: 2 }}>{t.label}</div>
           </div>
@@ -62,7 +62,7 @@ export default function ExpiryManagement({ products, setProducts, categories }) 
       </div>
 
       {/* Filter bar */}
-      <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 11, overflow: "hidden" }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 11, overflow: "hidden" }}>
         <div style={{ display: "flex", borderBottom: "1px solid var(--border)" }}>
           {TABS.map(t => (
             <button key={t.key} onClick={() => setActiveTab(t.key)}
@@ -130,13 +130,13 @@ export default function ExpiryManagement({ products, setProducts, categories }) 
                       <div style={{ fontSize: "0.69rem", color: "var(--muted-foreground)", fontFamily: "JetBrains Mono" }}>{p.id}</div>
                     </td>
                     <td>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "#334155", background: "#f1f5f9", padding: "2px 8px", borderRadius: 6 }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "var(--foreground)", background: "var(--surface-subtle)", padding: "2px 8px", borderRadius: 6 }}>
                         <Tag size={12} style={{ color: "var(--primary)" }} /> {p.catName}
                       </span>
                     </td>
-                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.8rem", color: "#374151" }}>{p.batchNo || "—"}</td>
+                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.8rem", color: "var(--muted-foreground)" }}>{p.batchNo || "—"}</td>
                     <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem" }}>
-                      <span style={{ color: p.expiryInfo.status === "expired" ? "#b91c1c" : "inherit", fontWeight: p.expiryInfo.status === "expired" ? 700 : 500 }}>
+                      <span style={{ color: p.expiryInfo.status === "expired" ? "var(--danger)" : "inherit", fontWeight: p.expiryInfo.status === "expired" ? 700 : 500 }}>
                         {p.expiryDate}
                       </span>
                     </td>
@@ -151,7 +151,7 @@ export default function ExpiryManagement({ products, setProducts, categories }) 
                     <td style={{ textAlign: "right" }}>
                       {p.expiryInfo.status === "expired" && p.quantity > 0 && (
                         <button onClick={() => markWriteOff(p.id)}
-                          style={{ padding: "5px 12px", background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5", borderRadius: 6, cursor: "pointer", fontSize: "0.75rem", fontWeight: 600 }}>
+                          style={{ padding: "5px 12px", background: "var(--danger-subtle)", color: "var(--danger)", border: "1px solid var(--danger-border)", borderRadius: 6, cursor: "pointer", fontSize: "0.75rem", fontWeight: 600 }}>
                           Write Off
                         </button>
                       )}
@@ -175,11 +175,11 @@ export default function ExpiryManagement({ products, setProducts, categories }) 
 
 function ExpiryBadge({ info }) {
   const styles = {
-    expired: { bg: "#fee2e2", text: "#b91c1c" },
-    today:   { bg: "#ffedd5", text: "#c2410c" },
-    near:    { bg: "#fef9c3", text: "#a16207" },
-    soon:    { bg: "#ccfbf1", text: "#0f766e" },
-    active:  { bg: "#dcfce7", text: "#15803d" },
+    expired: { bg: "var(--danger-subtle)", text: "var(--danger)" },
+    today:   { bg: "var(--warning-subtle)", text: "var(--warning)" },
+    near:    { bg: "var(--warning-subtle)", text: "var(--warning)" },
+    soon:    { bg: "var(--primary-subtle)", text: "var(--primary)" },
+    active:  { bg: "var(--success-subtle)", text: "var(--success)" },
   };
   const s = styles[info.status] || styles.active;
   return (

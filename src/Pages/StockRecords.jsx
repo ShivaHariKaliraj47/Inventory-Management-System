@@ -31,14 +31,14 @@ export default function StockRecords({ products, purchases, sales, categories, s
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
         {[
-          { label: "Total Products", value: products.length, color: "#4f46e5", bg: "#eef2ff", Icon: Package },
-          { label: "In Stock",       value: records.filter(r => r.current > r.product.reorderLevel).length, color: "#16a34a", bg: "#f0fdf4", Icon: CheckCircle2 },
-          { label: "Low Stock",      value: lowStockCount, color: "#d97706", bg: "#fffbeb", Icon: AlertTriangle },
-          { label: "Out of Stock",   value: records.filter(r => r.current === 0).length, color: "#dc2626", bg: "#fef2f2", Icon: XCircle },
+          { label: "Total Products", value: products.length, color: "var(--info)", bg: "var(--info-subtle)", Icon: Package },
+          { label: "In Stock",       value: records.filter(r => r.current > r.product.reorderLevel).length, color: "var(--success)", bg: "var(--success-subtle)", Icon: CheckCircle2 },
+          { label: "Low Stock",      value: lowStockCount, color: "var(--warning)", bg: "var(--warning-subtle)", Icon: AlertTriangle },
+          { label: "Out of Stock",   value: records.filter(r => r.current === 0).length, color: "var(--danger)", bg: "var(--danger-subtle)", Icon: XCircle },
         ].map(s => {
           const IconComponent = s.Icon;
           return (
-            <div key={s.label} style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 10, padding: "16px 18px", display: "flex", alignItems: "center", gap: 14 }}>
+            <div key={s.label} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 10, padding: "16px 18px", display: "flex", alignItems: "center", gap: 14 }}>
               <div style={{ width: 42, height: 42, borderRadius: 10, background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", color: s.color }}>
                 <IconComponent size={20} />
               </div>
@@ -51,7 +51,7 @@ export default function StockRecords({ products, purchases, sales, categories, s
         })}
       </div>
 
-      <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
         <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border)" }}>
           <strong style={{ fontSize: "0.95rem" }}>Stock Movement Overview</strong>
         </div>
@@ -76,10 +76,10 @@ export default function StockRecords({ products, purchases, sales, categories, s
               {records.map((r, index) => {
                 const status = r.current === 0 ? "Out of Stock" : r.current <= r.product.reorderLevel ? "Low Stock" : "In Stock";
                 const statusStyle = r.current === 0
-                  ? { bg: "#fee2e2", c: "#b91c1c" }
+                  ? { bg: "var(--danger-subtle)", c: "var(--danger)" }
                   : r.current <= r.product.reorderLevel
-                  ? { bg: "#fef9c3", c: "#a16207" }
-                  : { bg: "#dcfce7", c: "#15803d" };
+                  ? { bg: "var(--warning-subtle)", c: "var(--warning)" }
+                  : { bg: "var(--success-subtle)", c: "var(--success)" };
                 const cat = categories?.find(c => c.id === r.product.categoryId);
                 const sup = (suppliers || []).find(s => s.id === r.product.supplierId);
                 const isLowStock = r.current <= r.product.reorderLevel;
@@ -92,12 +92,12 @@ export default function StockRecords({ products, purchases, sales, categories, s
                     <td style={{ fontWeight: 500, fontSize: "0.84rem" }}>{r.product.name}</td>
                     <td>
                       {cat ? (
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "#334155", background: "#f1f5f9", padding: "2px 8px", borderRadius: 6 }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "var(--foreground)", background: "var(--surface-subtle)", padding: "2px 8px", borderRadius: 6 }}>
                           <Tag size={12} style={{ color: "var(--primary)" }} /> {cat.name}
                         </span>
                       ) : "—"}
                     </td>
-                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.77rem", color: "#374151" }}>{r.product.batchNo || "—"}</td>
+                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.77rem", color: "var(--muted-foreground)" }}>{r.product.batchNo || "—"}</td>
                     <td>
                       {r.expiry ? (
                         <ExpiryBadge info={r.expiry} />
@@ -173,7 +173,7 @@ export default function StockRecords({ products, purchases, sales, categories, s
 }
 
 function ExpiryBadge({ info }) {
-  const map = { expired: ["#fee2e2","#b91c1c"], today: ["#ffedd5","#c2410c"], near: ["#fef9c3","#a16207"], soon: ["#ccfbf1","#0f766e"] };
-  const [bg, c] = map[info.status] || ["#dcfce7","#15803d"];
+  const map = { expired: ["var(--danger-subtle)","var(--danger)"], today: ["var(--warning-subtle)","var(--warning)"], near: ["var(--warning-subtle)","var(--warning)"], soon: ["var(--primary-subtle)","var(--primary)"] };
+  const [bg, c] = map[info.status] || ["var(--success-subtle)","var(--success)"];
   return <span style={{ padding: "2px 8px", borderRadius: 20, fontSize: "0.66rem", fontWeight: 700, background: bg, color: c, display: "inline-block" }}>{info.label}</span>;
 }

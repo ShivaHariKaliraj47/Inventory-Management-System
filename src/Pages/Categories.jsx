@@ -15,7 +15,7 @@ export function getCategoryIcon(name, size = 20, color = "currentColor") {
 function Modal({ title, onClose, children }) {
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: 16 }}>
-      <div style={{ background: "#fff", borderRadius: 14, width: "100%", maxWidth: 460, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}>
+      <div style={{ background: "var(--card)", borderRadius: 14, width: "100%", maxWidth: 460, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}>
         <div style={{ padding: "16px 22px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 700 }}>{title}</h3>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", display: "flex", alignItems: "center" }}>
@@ -62,7 +62,7 @@ export default function Categories({ categories, setCategories, products }) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button onClick={() => setSelectedCat(null)} style={{ padding: "8px 14px", background: "#f1f5f9", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", fontWeight: 600, fontSize: "0.82rem" }}>
+          <button onClick={() => setSelectedCat(null)} style={{ padding: "8px 14px", background: "var(--surface-subtle)", color: "var(--foreground)", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", fontWeight: 600, fontSize: "0.82rem" }}>
             ← Back
           </button>
           <div style={{ width: 40, height: 40, borderRadius: 10, background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
@@ -73,12 +73,12 @@ export default function Categories({ categories, setCategories, products }) {
             <p style={{ margin: 0, fontSize: "0.78rem", color: "var(--muted-foreground)" }}>{selectedCat.description}</p>
           </div>
           <div style={{ marginLeft: "auto" }}>
-            <span style={{ background: "#ccfbf1", color: "#0f766e", padding: "4px 12px", borderRadius: 20, fontSize: "0.78rem", fontWeight: 700 }}>{catProducts.length} products</span>
+            <span style={{ background: "var(--primary-subtle)", color: "var(--primary)", padding: "4px 12px", borderRadius: 20, fontSize: "0.78rem", fontWeight: 700 }}>{catProducts.length} products</span>
           </div>
         </div>
 
         {catProducts.length === 0 ? (
-          <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 12, padding: "48px", textAlign: "center", color: "var(--muted-foreground)" }}>
+          <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 12, padding: "48px", textAlign: "center", color: "var(--muted-foreground)" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
               {getCategoryIcon(selectedCat.name, 36, "var(--muted-foreground)")}
             </div>
@@ -88,12 +88,12 @@ export default function Categories({ categories, setCategories, products }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14 }}>
             {catProducts.map(p => {
               const stockStatus = p.quantity === 0 ? "Out of Stock" : p.quantity <= p.reorderLevel ? "Low Stock" : "In Stock";
-              const stockColor = p.quantity === 0 ? "#ef4444" : p.quantity <= p.reorderLevel ? "#f59e0b" : "#16a34a";
-              const stockBg   = p.quantity === 0 ? "#fee2e2" : p.quantity <= p.reorderLevel ? "#fef9c3" : "#dcfce7";
+              const stockColor = p.quantity === 0 ? "var(--danger)" : p.quantity <= p.reorderLevel ? "var(--warning)" : "var(--success)";
+              const stockBg   = p.quantity === 0 ? "var(--danger-subtle)" : p.quantity <= p.reorderLevel ? "var(--warning-subtle)" : "var(--success-subtle)";
               return (
-                <div key={p.id} style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 12, padding: "16px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", transition: "box-shadow 0.2s" }}>
+                <div key={p.id} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 12, padding: "16px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", transition: "box-shadow 0.2s" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "#f0fdfa", border: "1px solid #ccfbf1", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary)" }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "var(--primary-subtle)", border: "1px solid var(--primary-border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary)" }}>
                       {getCategoryIcon(selectedCat.name, 18, "var(--primary)")}
                     </div>
                     <span style={{ background: stockBg, color: stockColor, padding: "3px 9px", borderRadius: 20, fontSize: "0.66rem", fontWeight: 700 }}>{stockStatus}</span>
@@ -103,7 +103,7 @@ export default function Categories({ categories, setCategories, products }) {
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, borderTop: "1px solid var(--border)", paddingTop: 10 }}>
                     <div>
                       <div style={{ fontSize: "0.62rem", color: "var(--muted-foreground)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Sell Price</div>
-                      <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0d9488" }}>Rs. {p.sellingPrice}</div>
+                      <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--primary)" }}>Rs. {p.sellingPrice}</div>
                     </div>
                     <div>
                       <div style={{ fontSize: "0.62rem", color: "var(--muted-foreground)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Stock</div>
@@ -130,7 +130,7 @@ export default function Categories({ categories, setCategories, products }) {
           <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
             <Search size={15} style={{ position: "absolute", left: 10, color: "var(--muted-foreground)", pointerEvents: "none" }} />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search categories…"
-              style={{ padding: "8px 12px 8px 32px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", width: 200, background: "#fff" }} />
+              style={{ padding: "8px 12px 8px 32px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", width: 200, background: "var(--card)", color: "var(--foreground)" }} />
           </div>
           <button onClick={openAdd} style={{ padding: "8px 16px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: "0.875rem", display: "inline-flex", alignItems: "center", gap: 6 }}>
             <Plus size={16} /> Add Category
@@ -143,16 +143,16 @@ export default function Categories({ categories, setCategories, products }) {
           const count = products.filter(p => p.categoryId === cat.id).length;
           return (
             <div key={cat.id} onClick={() => setSelectedCat(cat)}
-              style={{ background: "#fff", border: "1.5px solid var(--border)", borderRadius: 13, padding: "18px", cursor: "pointer", transition: "all 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
+              style={{ background: "var(--card)", border: "1.5px solid var(--border)", borderRadius: 13, padding: "18px", cursor: "pointer", transition: "all 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
               onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 6px 20px rgba(13,148,136,0.15)"; e.currentTarget.style.borderColor = "var(--primary)"; }}
               onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 1px 3px rgba(0,0,0,0.06)"; e.currentTarget.style.borderColor = "var(--border)"; }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 }}>
-                <div style={{ width: 44, height: 44, borderRadius: 10, background: "#f0fdfa", border: "1px solid #ccfbf1", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary)" }}>
+                <div style={{ width: 44, height: 44, borderRadius: 10, background: "var(--primary-subtle)", border: "1px solid var(--primary-border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary)" }}>
                   {getCategoryIcon(cat.name, 22, "var(--primary)")}
                 </div>
                 <div style={{ display: "flex", gap: 5 }}>
-                  <button onClick={e => openEdit(cat, e)} style={{ padding: "5px 10px", fontSize: "0.72rem", border: "1px solid var(--border)", borderRadius: 6, background: "#f8fafc", cursor: "pointer", fontWeight: 600 }}>Edit</button>
-                  <button onClick={e => del(cat.id, e)} style={{ padding: "5px 10px", fontSize: "0.72rem", border: "1px solid #fca5a5", borderRadius: 6, background: "#fee2e2", color: "#b91c1c", cursor: "pointer", fontWeight: 600 }}>Del</button>
+                  <button onClick={e => openEdit(cat, e)} style={{ padding: "5px 10px", fontSize: "0.72rem", border: "1px solid var(--border)", borderRadius: 6, background: "var(--surface-subtle)", color: "var(--foreground)", cursor: "pointer", fontWeight: 600 }}>Edit</button>
+                  <button onClick={e => del(cat.id, e)} style={{ padding: "5px 10px", fontSize: "0.72rem", border: "1px solid var(--danger-border)", borderRadius: 6, background: "var(--danger-subtle)", color: "var(--danger)", cursor: "pointer", fontWeight: 600 }}>Del</button>
                 </div>
               </div>
               <div style={{ fontWeight: 700, fontSize: "1rem", marginBottom: 4 }}>{cat.name}</div>
@@ -191,7 +191,7 @@ export default function Categories({ categories, setCategories, products }) {
                 style={{ padding: "9px 12px", border: "1.5px solid var(--border)", borderRadius: 8, fontSize: "0.875rem", outline: "none", resize: "vertical" }} />
             </div>
             <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", paddingTop: 4 }}>
-              <button onClick={() => setShowModal(false)} style={{ padding: "9px 18px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: "#f8fafc", fontSize: "0.875rem" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} style={{ padding: "9px 18px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: "var(--surface-subtle)", color: "var(--foreground)", fontSize: "0.875rem" }}>Cancel</button>
               <button onClick={save} style={{ padding: "9px 18px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600, fontSize: "0.875rem" }}>
                 {editing ? "Save" : "Add Category"}
               </button>

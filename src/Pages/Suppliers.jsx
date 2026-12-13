@@ -129,10 +129,10 @@ const overlay = { position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", zI
 const mBox = { background: "var(--card)", borderRadius: 14, width: "100%", maxWidth: 500, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" };
 const mHdr = { padding: "16px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" };
 const xBtn = { background: "none", border: "none", cursor: "pointer", fontSize: "1.2rem", color: "var(--muted-foreground)" };
-const inp = { width: "100%", padding: "8px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--muted)", fontSize: "0.875rem", outline: "none", boxSizing: "border-box" };
-const cancelBtn = { padding: "8px 18px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--muted)", cursor: "pointer" };
+const inp = { width: "100%", padding: "8px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--muted)", color: "var(--foreground)", fontSize: "0.875rem", outline: "none", boxSizing: "border-box" };
+const cancelBtn = { padding: "8px 18px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--muted)", color: "var(--foreground)", cursor: "pointer" };
 const saveBtn = { padding: "8px 18px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600 };
 
 function Fld({ label, children }) {
-  return <div><label style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>{label}</label>{children}</div>;
+  return <div><label style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>{label}</label>{children}</div>;
 }

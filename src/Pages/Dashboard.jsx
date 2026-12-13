@@ -276,13 +276,13 @@ export default function Dashboard({ products = [], categories = [], suppliers = 
       {(expiredCount + todayCount + nearCount + soonCount) > 0 && (
         <div style={{
           background: "var(--card)",
-          border: (expiredCount + todayCount) > 0 ? "1px solid #fecaca" : "1px solid var(--border)",
+          border: (expiredCount + todayCount) > 0 ? "1px solid var(--danger-border)" : "1px solid var(--border)",
           borderRadius: 6,
           padding: "12px 16px"
         }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <Clock size={15} color={expiredCount > 0 ? "#b91c1c" : "#b45309"} />
+              <Clock size={15} color={expiredCount > 0 ? "var(--danger)" : "var(--warning)"} />
               <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--foreground)", letterSpacing: "-0.01em" }}>
                 Batch Expiry Monitoring
               </span>
@@ -291,9 +291,9 @@ export default function Dashboard({ products = [], categories = [], suppliers = 
                   fontSize: "0.68rem",
                   padding: "1px 6px",
                   borderRadius: 3,
-                  background: "#fef2f2",
-                  color: "#b91c1c",
-                  border: "1px solid #fecaca",
+                  background: "var(--danger-subtle)",
+                  color: "var(--danger)",
+                  border: "1px solid var(--danger-border)",
                   fontWeight: 600
                 }}>
                   {expiredCount + todayCount} Action Required
@@ -462,12 +462,12 @@ export default function Dashboard({ products = [], categories = [], suppliers = 
               </strong>
               <span style={{
                 fontSize: "0.68rem",
-                color: "#b45309",
-                background: "#fef3c7",
+                color: "var(--warning)",
+                background: "var(--warning-subtle)",
                 padding: "1px 6px",
                 borderRadius: 3,
                 fontWeight: 600,
-                border: "1px solid #fde68a"
+                border: "1px solid var(--warning-border)"
               }}>
                 {lowStock.length} items
               </span>
@@ -506,9 +506,9 @@ export default function Dashboard({ products = [], categories = [], suppliers = 
                     onClick={() => setNotifyTarget({ product: p, supplier: sup })}
                     style={{
                       padding: "5px 10px",
-                      background: isNotified ? "transparent" : "#0f766e",
-                      color: isNotified ? "#0f766e" : "#ffffff",
-                      border: isNotified ? "1px solid #0f766e" : "1px solid transparent",
+                      background: isNotified ? "transparent" : "var(--primary)",
+                      color: isNotified ? "var(--primary)" : "#ffffff",
+                      border: isNotified ? "1px solid var(--primary)" : "1px solid transparent",
                       borderRadius: 4,
                       fontSize: "0.72rem",
                       fontWeight: 600,

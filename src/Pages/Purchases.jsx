@@ -7,11 +7,11 @@ function Stepper({ value, onChange, min = 1 }) {
   return (
     <div style={{ display: "flex", alignItems: "center", border: "1px solid var(--border)", borderRadius: 7, overflow: "hidden", width: "fit-content" }}>
       <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min}
-        style={{ width: 34, height: 36, border: "none", background: value <= min ? "#f1f5f9" : "#fee2e2", color: value <= min ? "#cbd5e1" : "#ef4444", cursor: value <= min ? "not-allowed" : "pointer", fontSize: "1.1rem", fontWeight: 700 }}>−</button>
+        style={{ width: 34, height: 36, border: "none", background: value <= min ? "var(--surface-subtle)" : "var(--danger-subtle)", color: value <= min ? "var(--muted-foreground)" : "var(--danger)", cursor: value <= min ? "not-allowed" : "pointer", fontSize: "1.1rem", fontWeight: 700 }}>−</button>
       <input type="number" value={value} onChange={e => onChange(Math.max(min, +e.target.value))}
-        style={{ width: 64, height: 36, textAlign: "center", border: "none", borderLeft: "1px solid var(--border)", borderRight: "1px solid var(--border)", outline: "none", fontSize: "0.9rem", fontWeight: 600 }} />
+        style={{ width: 64, height: 36, textAlign: "center", border: "none", borderLeft: "1px solid var(--border)", borderRight: "1px solid var(--border)", outline: "none", fontSize: "0.9rem", fontWeight: 600, background: "var(--card)", color: "var(--foreground)" }} />
       <button type="button" onClick={() => onChange(value + 1)}
-        style={{ width: 34, height: 36, border: "none", background: "#dcfce7", color: "#16a34a", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700 }}>+</button>
+        style={{ width: 34, height: 36, border: "none", background: "var(--success-subtle)", color: "var(--success)", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700 }}>+</button>
     </div>
   );
 }
@@ -210,10 +210,10 @@ const overlay = { position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", zI
 const mBox = { background: "var(--card)", borderRadius: 14, width: "100%", maxWidth: 520, boxShadow: "0 20px 60px rgba(0,0,0,0.2)" };
 const mHdr = { padding: "16px 20px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center" };
 const xBtn = { background: "none", border: "none", cursor: "pointer", fontSize: "1.2rem", color: "var(--muted-foreground)" };
-const inp = { width: "100%", padding: "8px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--muted)", fontSize: "0.875rem", outline: "none", boxSizing: "border-box" };
-const cancelBtn = { padding: "8px 18px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--muted)", cursor: "pointer" };
+const inp = { width: "100%", padding: "8px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--muted)", color: "var(--foreground)", fontSize: "0.875rem", outline: "none", boxSizing: "border-box" };
+const cancelBtn = { padding: "8px 18px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--muted)", color: "var(--foreground)", cursor: "pointer" };
 const saveBtn = { padding: "8px 18px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600 };
 
 function Fld({ label, children }) {
-  return <div><label style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "#374151", marginBottom: 5 }}>{label}</label>{children}</div>;
+  return <div><label style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "var(--muted-foreground)", marginBottom: 5 }}>{label}</label>{children}</div>;
 }

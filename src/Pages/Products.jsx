@@ -6,8 +6,8 @@ import NotifySupplierModal from "../Components/NotifySupplierModal";
 function Modal({ title, onClose, children }) {
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: 16 }}>
-      <div style={{ background: "#fff", borderRadius: 14, width: "100%", maxWidth: 560, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}>
-        <div style={{ padding: "16px 22px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, background: "#fff", zIndex: 1 }}>
+      <div style={{ background: "var(--card)", borderRadius: 14, width: "100%", maxWidth: 560, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}>
+        <div style={{ padding: "16px 22px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, background: "var(--card)", zIndex: 1 }}>
           <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 700 }}>{title}</h3>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted-foreground)", display: "flex", alignItems: "center", padding: 4 }}>
             <X size={18} />
@@ -23,11 +23,11 @@ function Stepper({ value, min = 0, onChange }) {
   return (
     <div style={{ display: "flex", alignItems: "center", border: "1.5px solid var(--border)", borderRadius: 8, overflow: "hidden", width: "fit-content" }}>
       <button type="button" onClick={() => onChange(Math.max(min, value - 1))}
-        style={{ width: 30, height: 34, border: "none", background: "#f1f5f9", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700, color: "#374151" }}>−</button>
+        style={{ width: 30, height: 34, border: "none", background: "var(--surface-subtle)", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700, color: "var(--foreground)" }}>−</button>
       <input type="number" value={value} min={min} onChange={e => onChange(Math.max(min, Number(e.target.value)))}
-        style={{ width: 58, textAlign: "center", border: "none", outline: "none", fontSize: "0.875rem", fontWeight: 600, fontFamily: "JetBrains Mono", padding: "6px 0", borderLeft: "1px solid var(--border)", borderRight: "1px solid var(--border)" }} />
+        style={{ width: 58, textAlign: "center", border: "none", outline: "none", fontSize: "0.875rem", fontWeight: 600, fontFamily: "JetBrains Mono", padding: "6px 0", borderLeft: "1px solid var(--border)", borderRight: "1px solid var(--border)", background: "var(--card)", color: "var(--foreground)" }} />
       <button type="button" onClick={() => onChange(value + 1)}
-        style={{ width: 30, height: 34, border: "none", background: "#f1f5f9", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700, color: "#374151" }}>+</button>
+        style={{ width: 30, height: 34, border: "none", background: "var(--surface-subtle)", cursor: "pointer", fontSize: "1.1rem", fontWeight: 700, color: "var(--foreground)" }}>+</button>
     </div>
   );
 }
@@ -208,10 +208,10 @@ export default function Products({ products, setProducts, categories, suppliers 
           <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
             <Search size={15} style={{ position: "absolute", left: 10, color: "var(--muted-foreground)", pointerEvents: "none" }} />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search products…"
-              style={{ padding: "8px 12px 8px 32px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", width: 200, background: "#fff" }} />
+              style={{ padding: "8px 12px 8px 32px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", width: 200, background: "var(--card)", color: "var(--foreground)" }} />
           </div>
           <select value={catFilter} onChange={e => setCatFilter(e.target.value)}
-            style={{ padding: "8px 12px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", background: "#fff" }}>
+            style={{ padding: "8px 12px", border: "1px solid var(--border)", borderRadius: 8, fontSize: "0.84rem", outline: "none", background: "var(--card)", color: "var(--foreground)" }}>
             <option value="">All Categories</option>
             {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
@@ -221,7 +221,7 @@ export default function Products({ products, setProducts, categories, suppliers 
         </div>
       </div>
 
-      <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
         <div style={{ overflowX: "auto" }}>
           <table style={{ minWidth: 920 }}>
             <thead>
@@ -253,29 +253,29 @@ export default function Products({ products, setProducts, categories, suppliers 
                     </td>
                     <td>
                       {cat ? (
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "#334155", background: "#f1f5f9", padding: "3px 8px", borderRadius: 6 }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 500, color: "var(--foreground)", background: "var(--surface-subtle)", padding: "3px 8px", borderRadius: 6 }}>
                           <Tag size={12} style={{ color: "var(--primary)" }} /> {cat.name}
                         </span>
                       ) : "—"}
                     </td>
                     <td>
-                      <div style={{ fontSize: "0.75rem", fontFamily: "JetBrains Mono", color: "#374151" }}>{p.batchNo || "—"}</div>
-                      {p.expiryDate && <div style={{ fontSize: "0.69rem", color: expiry?.status === "expired" ? "#b91c1c" : "var(--muted-foreground)", marginTop: 1 }}>{p.expiryDate}</div>}
+                      <div style={{ fontSize: "0.75rem", fontFamily: "JetBrains Mono", color: "var(--muted-foreground)" }}>{p.batchNo || "—"}</div>
+                      {p.expiryDate && <div style={{ fontSize: "0.69rem", color: expiry?.status === "expired" ? "var(--danger)" : "var(--muted-foreground)", marginTop: 1 }}>{p.expiryDate}</div>}
                     </td>
                     <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem" }}>Rs. {p.purchasePrice}</td>
-                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem", fontWeight: 600, color: "#0d9488" }}>Rs. {p.sellingPrice}</td>
+                    <td style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem", fontWeight: 600, color: "var(--primary)" }}>Rs. {p.sellingPrice}</td>
                     <td>
-                      <span style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem", fontWeight: 700, color: p.quantity === 0 ? "#ef4444" : stockLow ? "#f59e0b" : "#16a34a" }}>
+                      <span style={{ fontFamily: "JetBrains Mono", fontSize: "0.82rem", fontWeight: 700, color: p.quantity === 0 ? "var(--danger)" : stockLow ? "var(--warning)" : "var(--success)" }}>
                         {p.quantity}
                       </span>
                     </td>
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                        {p.quantity === 0 && <Bdg bg="#fee2e2" c="#b91c1c">Out of Stock</Bdg>}
-                        {stockLow && <Bdg bg="#fef9c3" c="#a16207">Low Stock</Bdg>}
+                        {p.quantity === 0 && <Bdg bg="var(--danger-subtle)" c="var(--danger)">Out of Stock</Bdg>}
+                        {stockLow && <Bdg bg="var(--warning-subtle)" c="var(--warning)">Low Stock</Bdg>}
                         {expiry && expiry.status !== "active" && <ExpiryBadge info={expiry} />}
-                        {!expiry && p.quantity > 0 && !stockLow && <Bdg bg="#dcfce7" c="#15803d">Active</Bdg>}
-                        {expiry?.status === "active" && p.quantity > 0 && !stockLow && <Bdg bg="#dcfce7" c="#15803d">Active</Bdg>}
+                        {!expiry && p.quantity > 0 && !stockLow && <Bdg bg="var(--success-subtle)" c="var(--success)">Active</Bdg>}
+                        {expiry?.status === "active" && p.quantity > 0 && !stockLow && <Bdg bg="var(--success-subtle)" c="var(--success)">Active</Bdg>}
                       </div>
                     </td>
                     <td style={{ textAlign: "right" }}>
@@ -289,10 +289,10 @@ export default function Products({ products, setProducts, categories, suppliers 
                             }}
                             style={{
                               padding: "5px 9px",
-                              border: notifiedMap[p.id] ? "1px solid #86efac" : "1px solid #fed7aa",
+                              border: notifiedMap[p.id] ? "1px solid var(--success-border)" : "1px solid var(--warning-border)",
                               borderRadius: 6,
-                              background: notifiedMap[p.id] ? "#dcfce7" : "#fff7ed",
-                              color: notifiedMap[p.id] ? "#15803d" : "#c2410c",
+                              background: notifiedMap[p.id] ? "var(--success-subtle)" : "var(--warning-subtle)",
+                              color: notifiedMap[p.id] ? "var(--success)" : "var(--warning)",
                               cursor: "pointer",
                               fontSize: "0.72rem",
                               fontWeight: 600,
@@ -305,13 +305,13 @@ export default function Products({ products, setProducts, categories, suppliers 
                             <Mail size={12} /> {notifiedMap[p.id] ? "Notified" : "Notify"}
                           </button>
                         )}
-                        <button onClick={() => setViewProduct(p)} style={{ padding: "5px 9px", border: "1px solid var(--border)", borderRadius: 6, background: "#f8fafc", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <button onClick={() => setViewProduct(p)} style={{ padding: "5px 9px", border: "1px solid var(--border)", borderRadius: 6, background: "var(--surface-subtle)", color: "var(--foreground)", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
                           <Eye size={12} /> View
                         </button>
-                        <button onClick={() => openEdit(p)} style={{ padding: "5px 9px", border: "1px solid #bae6fd", borderRadius: 6, background: "#e0f2fe", color: "#0369a1", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <button onClick={() => openEdit(p)} style={{ padding: "5px 9px", border: "1px solid var(--info-border)", borderRadius: 6, background: "var(--info-subtle)", color: "var(--info)", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
                           <Edit2 size={12} /> Edit
                         </button>
-                        <button onClick={() => del(p.id)} style={{ padding: "5px 9px", border: "1px solid #fca5a5", borderRadius: 6, background: "#fee2e2", color: "#b91c1c", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <button onClick={() => del(p.id)} style={{ padding: "5px 9px", border: "1px solid var(--danger-border)", borderRadius: 6, background: "var(--danger-subtle)", color: "var(--danger)", cursor: "pointer", fontSize: "0.72rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
                           <Trash2 size={12} /> Del
                         </button>
                       </div>
@@ -421,12 +421,12 @@ export default function Products({ products, setProducts, categories, suppliers 
                 );
               }
               const s = getExpiryStatus(form.expiryDate);
-              const map = { expired: ["#fee2e2","#b91c1c"], today: ["#ffedd5","#c2410c"], near: ["#fef9c3","#a16207"], soon: ["#ccfbf1","#0f766e"], active: ["#dcfce7","#15803d"] };
-              const [bg, color] = map[s?.status] || ["#dcfce7","#15803d"];
+              const map = { expired: ["var(--danger-subtle)","var(--danger)"], today: ["var(--warning-subtle)","var(--warning)"], near: ["var(--warning-subtle)","var(--warning)"], soon: ["var(--primary-subtle)","var(--primary)"], active: ["var(--success-subtle)","var(--success)"] };
+              const [bg, color] = map[s?.status] || ["var(--success-subtle)","var(--success)"];
               return <div style={{ padding: "8px 12px", borderRadius: 8, background: bg, color, fontSize: "0.78rem", fontWeight: 600 }}>{s?.label ?? "Active"}</div>;
             })()}
             <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", paddingTop: 4 }}>
-              <button onClick={() => setShowModal(false)} style={{ padding: "9px 18px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: "#f8fafc", fontSize: "0.875rem" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} style={{ padding: "9px 18px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: "var(--surface-subtle)", color: "var(--foreground)", fontSize: "0.875rem" }}>Cancel</button>
               <button onClick={save} style={{ padding: "9px 18px", background: "var(--primary)", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600, fontSize: "0.875rem" }}>
                 {editing ? "Save Changes" : "Add Product"}
               </button>
@@ -452,14 +452,14 @@ export default function Products({ products, setProducts, categories, suppliers 
               ["Description", viewProduct.description],
             ].map(([label, val]) => (
               <div key={label} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", borderBottom: "1px solid var(--border)", paddingBottom: 7 }}>
-                <span style={{ fontWeight: 600, color: "#374151" }}>{label}</span>
-                <span style={{ color: "#0f172a", textAlign: "right", maxWidth: "60%" }}>{val}</span>
+                <span style={{ fontWeight: 600, color: "var(--muted-foreground)" }}>{label}</span>
+                <span style={{ color: "var(--foreground)", textAlign: "right", maxWidth: "60%" }}>{val}</span>
               </div>
             ))}
             {viewProduct.expiryDate && (() => {
               const s = getExpiryStatus(viewProduct.expiryDate);
-              const map = { expired: ["#fee2e2","#b91c1c"], today: ["#ffedd5","#c2410c"], near: ["#fef9c3","#a16207"], soon: ["#ccfbf1","#0f766e"], active: ["#dcfce7","#15803d"] };
-              const [bg, color] = map[s?.status] || ["#dcfce7","#15803d"];
+              const map = { expired: ["var(--danger-subtle)","var(--danger)"], today: ["var(--warning-subtle)","var(--warning)"], near: ["var(--warning-subtle)","var(--warning)"], soon: ["var(--primary-subtle)","var(--primary)"], active: ["var(--success-subtle)","var(--success)"] };
+              const [bg, color] = map[s?.status] || ["var(--success-subtle)","var(--success)"];
               return <div style={{ padding: "8px 12px", borderRadius: 8, background: bg, color, fontSize: "0.8rem", fontWeight: 600 }}>Expiry: {s?.label}</div>;
             })()}
           </div>
@@ -479,16 +479,16 @@ export default function Products({ products, setProducts, categories, suppliers 
   );
 }
 
-const inp = { padding: "8px 12px", border: "1.5px solid var(--border)", borderRadius: 8, fontSize: "0.875rem", outline: "none", background: "#fff", width: "100%", boxSizing: "border-box" };
+const inp = { padding: "8px 12px", border: "1.5px solid var(--border)", borderRadius: 8, fontSize: "0.875rem", outline: "none", background: "var(--card)", color: "var(--foreground)", width: "100%", boxSizing: "border-box" };
 
 function Fld({ label, children }) {
-  return <div style={{ display: "flex", flexDirection: "column", gap: 4 }}><label style={{ fontSize: "0.72rem", fontWeight: 600, color: "#374151" }}>{label}</label>{children}</div>;
+  return <div style={{ display: "flex", flexDirection: "column", gap: 4 }}><label style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--muted-foreground)" }}>{label}</label>{children}</div>;
 }
 function Bdg({ bg, c, children }) {
   return <span style={{ padding: "2px 8px", borderRadius: 20, fontSize: "0.66rem", fontWeight: 700, background: bg, color: c, display: "inline-block" }}>{children}</span>;
 }
 function ExpiryBadge({ info }) {
-  const map = { expired: ["#fee2e2","#b91c1c"], today: ["#ffedd5","#c2410c"], near: ["#fef9c3","#a16207"], soon: ["#ccfbf1","#0f766e"] };
-  const [bg, c] = map[info.status] || ["#dcfce7","#15803d"];
+  const map = { expired: ["var(--danger-subtle)","var(--danger)"], today: ["var(--warning-subtle)","var(--warning)"], near: ["var(--warning-subtle)","var(--warning)"], soon: ["var(--primary-subtle)","var(--primary)"] };
+  const [bg, c] = map[info.status] || ["var(--success-subtle)","var(--success)"];
   return <Bdg bg={bg} c={c}>{info.label}</Bdg>;
 }

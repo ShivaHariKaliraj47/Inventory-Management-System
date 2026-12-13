@@ -229,7 +229,7 @@ export default function Layout({ currentPage, setCurrentPage, currentUser, onLog
       {/* ── Main ── */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", minWidth: 0 }}>
         {/* Header */}
-        <header style={{ height: 56, background: "#fff", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 20px", gap: 12, flexShrink: 0, zIndex: 10 }}>
+        <header style={{ height: 56, background: "var(--card)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 20px", gap: 12, flexShrink: 0, zIndex: 10 }}>
           {/* Global Search */}
           <div ref={searchRef} style={{ flex: 1, maxWidth: 420, position: "relative" }}>
             <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--muted-foreground)", display: "flex", alignItems: "center" }}>
@@ -279,13 +279,13 @@ export default function Layout({ currentPage, setCurrentPage, currentUser, onLog
           {/* Network & Save Status Indicator */}
           <div style={{ display: "flex", alignItems: "center", marginRight: 8 }}>
             {saveStatus === "saving" && (
-              <div title="Saving changes to database…" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "#b45309", background: "#fef3c7", border: "1px solid #fde68a", padding: "3px 10px", borderRadius: 20, fontWeight: 600 }}>
+              <div title="Saving changes to database…" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "var(--warning)", background: "var(--warning-subtle)", border: "1px solid var(--warning-border)", padding: "3px 10px", borderRadius: 20, fontWeight: 600 }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#f59e0b", display: "inline-block" }} />
                 Saving…
               </div>
             )}
             {saveStatus === "saved" && (
-              <div title="All changes saved to database" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "#15803d", background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "3px 10px", borderRadius: 20, fontWeight: 600 }}>
+              <div title="All changes saved to database" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "var(--success)", background: "var(--success-subtle)", border: "1px solid var(--success-border)", padding: "3px 10px", borderRadius: 20, fontWeight: 600 }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", display: "inline-block" }} />
                 Saved
               </div>
@@ -295,7 +295,7 @@ export default function Layout({ currentPage, setCurrentPage, currentUser, onLog
                 type="button"
                 onClick={onRetrySync}
                 title="Backend server unreachable. Click to retry saving."
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "#b91c1c", background: "#fef2f2", border: "1px solid #fecaca", padding: "3px 10px", borderRadius: 20, fontWeight: 600, cursor: "pointer" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", color: "var(--danger)", background: "var(--danger-subtle)", border: "1px solid var(--danger-border)", padding: "3px 10px", borderRadius: 20, fontWeight: 600, cursor: "pointer" }}
               >
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#ef4444", display: "inline-block" }} />
                 Offline (Retry ↻)
@@ -323,7 +323,7 @@ export default function Layout({ currentPage, setCurrentPage, currentUser, onLog
               style={{ ...iconBtnStyle, position: "relative" }}>
               <Bell size={17} strokeWidth={1.9} />
               {notifications.length > 0 && (
-                <span style={{ position: "absolute", top: 4, right: 4, width: 7, height: 7, borderRadius: "50%", background: "#ef4444", border: "1.5px solid #fff" }} />
+                <span style={{ position: "absolute", top: 4, right: 4, width: 7, height: 7, borderRadius: "50%", background: "#ef4444", border: "1.5px solid var(--card)" }} />
               )}
             </button>
             {showNotifs && (
@@ -371,7 +371,7 @@ export default function Layout({ currentPage, setCurrentPage, currentUser, onLog
                 </div>
                 <button onClick={onLogout}
                   style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 14px", border: "none", background: "transparent", color: "var(--danger)", fontSize: "0.84rem", fontWeight: 500, cursor: "pointer", textAlign: "left" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "#fee2e2"}
+                  onMouseEnter={e => e.currentTarget.style.background = "var(--danger-subtle)"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}
                 >
                   <LogOut size={15} /> Logout
